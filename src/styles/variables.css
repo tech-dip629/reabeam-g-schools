@@ -1,0 +1,16 @@
+:root {
+  /* Reabeam-G Schools brand colours */
+  --color-blue: #10119D;
+  --color-red: #EE0202;
+  --color-gold: #E39904;
+  --color-white: #FFFFFF;
+
+  /* General website colours */
+  --color-text: #222222;
+  --color-background: #FFFFFF;
+  --color-light-blue: #F2F3FF;
+
+  /* Shared design values */
+  --border-radius: 12px;
+  --container-width: 1200px;
+}

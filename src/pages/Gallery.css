@@ -1,0 +1,468 @@
+.gallery-hero-section {
+  width: 100%;
+  background-color: #F3F6FC;
+}
+
+.gallery-hero-container {
+  width: 90%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 96px 0 100px;
+}
+
+.gallery-hero-eyebrow {
+  margin-bottom: 24px;
+  color: var(--color-red);
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.gallery-hero-title {
+  margin: 0 0 16px;
+  color: var(--color-blue);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(46px, 4.1vw, 78px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.gallery-hero-description {
+  max-width: 1000px;
+  color: var(--color-text);
+  font-family: "Open Sans", sans-serif;
+  font-size: clamp(17px, 1.35vw, 22px);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.gallery-photos-section {
+  width: 100%;
+  padding: 56px 5% 64px;
+  background-color: var(--color-white);
+}
+
+.gallery-photos-container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+}
+
+.gallery-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.gallery-filter-button {
+  min-height: 52px;
+  padding: 11px 28px;
+  border: 2px solid #CBD5E8;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  color: var(--color-blue);
+  font-family: "Open Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-filter-button:hover,
+.gallery-filter-button.is-active {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.gallery-filter-button:focus-visible,
+.gallery-photo-card:focus-visible,
+.gallery-lightbox button:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.gallery-photo-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.gallery-photo-grid.is-all-photos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, clamp(180px, 17.2vw, 330px));
+  grid-template-areas:
+    "feature feature facility-one students-one"
+    "feature feature classroom students-two"
+    "facility-two school-building school-building students-three"
+    "facility-three students-four event empty";
+}
+
+.gallery-photo-card {
+  min-width: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(16, 17, 157, 0.12);
+  border-radius: 22px;
+  background-color: var(--color-light-blue);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gallery-photo-card:hover {
+  transform: translateY(-2px);
+}
+
+.gallery-photo-card--feature {
+  grid-area: feature;
+}
+
+.gallery-photo-card--top-facility {
+  grid-area: facility-one;
+}
+
+.gallery-photo-card--top-students {
+  grid-area: students-one;
+}
+
+.gallery-photo-card--second-classroom {
+  grid-area: classroom;
+}
+
+.gallery-photo-card--second-students {
+  grid-area: students-two;
+}
+
+.gallery-photo-card--third-facility {
+  grid-area: facility-two;
+}
+
+.gallery-photo-card--school-building-wide {
+  grid-area: school-building;
+}
+
+.gallery-photo-card--third-students {
+  grid-area: students-three;
+}
+
+.gallery-photo-card--fourth-facility {
+  grid-area: facility-three;
+}
+
+.gallery-photo-card--fourth-students {
+  grid-area: students-four;
+}
+
+.gallery-photo-card--fourth-event {
+  grid-area: event;
+}
+
+.gallery-photo-card--empty {
+  grid-area: empty;
+}
+
+.gallery-photo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery-photo-caption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-blue);
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  pointer-events: none;
+}
+
+.gallery-photo-grid.is-filtered-photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+.gallery-photo-grid.is-filtered-photos .gallery-photo-card {
+  grid-area: auto;
+  aspect-ratio: 1.23 / 1;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 64px 5vw 32px;
+  background-color: rgba(8, 15, 34, 0.92);
+}
+
+.gallery-lightbox-content {
+  width: min(76vw, 1100px);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.gallery-lightbox-image {
+  display: block;
+  width: 100%;
+  height: min(72vh, 760px);
+  object-fit: contain;
+  border-radius: 22px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.gallery-lightbox-content > p {
+  margin-top: 12px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+}
+
+.gallery-lightbox button {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  font-size: 30px;
+}
+
+.gallery-lightbox-arrow {
+  width: 48px;
+  height: 48px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.gallery-lightbox button:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.gallery-floating-whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 100;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #087F3E;
+  color: var(--color-white);
+  box-shadow:
+    0 0 12px rgba(37, 211, 102, 0.25),
+    0 0 25px rgba(37, 211, 102, 0.18),
+    0 5px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.gallery-floating-whatsapp:hover {
+  transform: scale(1.06);
+  background-color: #066B34;
+}
+
+.gallery-floating-whatsapp svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 900px) {
+  .gallery-hero-container {
+    padding-top: 75px;
+    padding-bottom: 80px;
+  }
+
+  .gallery-hero-title {
+    font-size: clamp(42px, 6vw, 58px);
+  }
+
+  .gallery-floating-whatsapp {
+    right: 18px;
+    bottom: 18px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .gallery-photos-section {
+    padding-top: 42px;
+  }
+
+  .gallery-filter-list {
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .gallery-filter-button {
+    min-height: 46px;
+    padding: 9px 22px;
+    font-size: 15px;
+  }
+
+  .gallery-photo-grid.is-all-photos,
+  .gallery-photo-grid.is-filtered-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas: none;
+    grid-auto-rows: auto;
+  }
+
+  .gallery-photo-card,
+  .gallery-photo-grid.is-filtered-photos .gallery-photo-card {
+    grid-area: auto;
+    aspect-ratio: 1.23 / 1;
+  }
+
+  .gallery-photo-grid .gallery-photo-card--feature,
+  .gallery-photo-grid .gallery-photo-card--school-building-wide {
+    grid-column: span 2;
+    aspect-ratio: 1.8 / 1;
+  }
+
+  .gallery-lightbox {
+    gap: 14px;
+    padding-right: 3vw;
+    padding-left: 3vw;
+  }
+
+  .gallery-lightbox-content {
+    width: min(76vw, 800px);
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-hero-container {
+    padding-top: 55px;
+    padding-bottom: 62px;
+  }
+
+  .gallery-hero-eyebrow {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  .gallery-hero-title {
+    margin-bottom: 14px;
+    font-size: clamp(30px, 7vw, 36px);
+    line-height: 1.18;
+  }
+
+  .gallery-hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .gallery-photos-section {
+    padding: 32px 5% 44px;
+  }
+
+  .gallery-filter-list {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .gallery-filter-button {
+    min-height: 40px;
+    padding: 7px 16px;
+    font-size: 13px;
+  }
+
+  .gallery-photo-grid {
+    gap: 12px;
+  }
+
+  .gallery-photo-card,
+  .gallery-photo-grid.is-filtered-photos .gallery-photo-card {
+    border-radius: 16px;
+    aspect-ratio: 1.08 / 1;
+  }
+
+  .gallery-photo-caption {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .gallery-photo-grid .gallery-photo-card--feature {
+    aspect-ratio: 1.5 / 1;
+  }
+
+  .gallery-photo-grid .gallery-photo-card--school-building-wide,
+  .gallery-photo-grid.is-filtered-photos .gallery-photo-card--school-building-wide {
+    grid-column: auto;
+    aspect-ratio: 1.08 / 1;
+  }
+
+  .gallery-lightbox {
+    gap: 8px;
+    padding: 64px 12px 24px;
+  }
+
+  .gallery-lightbox-content {
+    width: calc(100vw - 112px);
+  }
+
+  .gallery-lightbox-image {
+    height: min(65vh, 520px);
+    border-radius: 16px;
+  }
+
+  .gallery-lightbox-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 30px;
+  }
+
+  .gallery-lightbox-close {
+    top: 12px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-floating-whatsapp,
+  .gallery-filter-button,
+  .gallery-photo-card {
+    transition: none;
+  }
+
+  .gallery-photo-card:hover {
+    transform: none;
+  }
+}
