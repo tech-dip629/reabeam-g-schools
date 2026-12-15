@@ -11,11 +11,77 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 let hasInitializedAos = false;
+const siteUrl = "https://reabeamgschools.com";
+
+const pageMetadata = {
+  "/": {
+    title: "Reabeam-G Schools | Passion for Excellence",
+    description:
+      "Discover Reabeam-G Schools in Apete, Ibadan, offering Creche, Nursery, Primary and Secondary education with a passion for excellence.",
+  },
+  "/about": {
+    title: "About Reabeam-G Schools | Our Story and Mission",
+    description:
+      "Learn about Reabeam-G Schools' story, vision, mission, leadership and facilities in Apete, Ibadan.",
+  },
+  "/staff": {
+    title: "Our Staff | Reabeam-G Schools",
+    description:
+      "Meet the leaders, teachers and staff caring for pupils at Reabeam-G Schools in Apete, Ibadan.",
+  },
+  "/gallery": {
+    title: "School Gallery | Reabeam-G Schools",
+    description:
+      "Explore school life at Reabeam-G Schools through photos of pupils, facilities, learning and events in Apete, Ibadan.",
+  },
+  "/contact": {
+    title: "Contact Reabeam-G Schools | Apete, Ibadan",
+    description:
+      "Contact Reabeam-G Schools in Apete, Ibadan by WhatsApp, phone or email, or get directions to the school.",
+  },
+};
+
+function updateMetaTag(attribute, key, content) {
+  let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
+
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attribute, key);
+    document.head.appendChild(tag);
+  }
+
+  tag.setAttribute("content", content);
+}
+
+function updateCanonicalLink(url) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+
+  link.setAttribute("href", url);
+}
 
 function App() {
   const location = useLocation();
 
   useEffect(() => {
+    const routePath = location.pathname.replace(/\/+$/, "") || "/";
+    const metadata = pageMetadata[routePath] ?? pageMetadata["/"];
+    const canonicalUrl = `${siteUrl}${routePath === "/" ? "/" : routePath}`;
+
+    document.title = metadata.title;
+    updateMetaTag("name", "description", metadata.description);
+    updateMetaTag("property", "og:title", metadata.title);
+    updateMetaTag("property", "og:description", metadata.description);
+    updateMetaTag("property", "og:url", canonicalUrl);
+    updateMetaTag("name", "twitter:title", metadata.title);
+    updateMetaTag("name", "twitter:description", metadata.description);
+    updateCanonicalLink(canonicalUrl);
+
     if (!hasInitializedAos) {
       try {
         const prefersReducedMotion = window.matchMedia(

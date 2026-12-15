@@ -28,12 +28,11 @@ The website will help parents and visitors learn about the school, its programme
 | JavaScript | Website functionality |
 | CSS3 | Website styling and responsiveness |
 | React Router | Moving between pages |
-| react-helmet-async | Managing SEO information |
 | AOS | Adding scroll animations |
 | Git and GitHub | Managing project versions |
 | Vercel or Netlify | Hosting the website |
 
-We will also use build-time HTML pre-rendering to make the pages easier for search engines to read.
+Route-specific HTML entry files provide page-specific metadata at the requested route. Full page-content pre-rendering remains a separate optional step.
 
 ---
 
@@ -90,17 +89,20 @@ Major design changes must be approved first.
 
 SEO means Search Engine Optimization. It helps Google understand the website and makes it easier for people to discover the school through relevant searches.
 
-We will implement:
+Implemented:
 
-- Unique page titles for all five pages.
-- Meta descriptions for all five pages.
-- Proper heading structure.
-- Descriptive image alt text.
-- Open Graph metadata.
-- sitemap.xml.
-- robots.txt.
-- School logo favicon created as `public/favicon.png` and linked from `index.html`.
-- Build-time HTML pre-rendering.
+- Unique page titles and meta descriptions for all five routes, present in route-specific HTML files and updated during client-side navigation.
+- Open Graph and Twitter title/description metadata for each route.
+- Canonical URLs and Open Graph URLs for the five routes, using the domain recorded in this document.
+- School structured data (`School` JSON-LD) with the supplied name, address, telephone, WhatsApp and email.
+- `public/sitemap.xml` lists all five routes, and `public/robots.txt` allows crawling and points to the sitemap.
+- School logo favicon linked from `index.html`.
+
+Still planned:
+
+- Final audit of heading structure and image alt text.
+- Full page-content pre-rendering (the current route HTML files contain metadata and the React app shell).
+- Confirm the intended live domain before submitting the sitemap or deploying.
 - Google Search Console setup.
 - Google Business Profile guidance and setup.
 
@@ -175,6 +177,7 @@ The goal is to build a professional website while understanding the code, not si
 - School theme colours established.
 - School contact information added to schoolData.js.
 - React Router installed and configured.
+- Local Git repository initialized and connected to GitHub; the first project commit was pushed to the `main` branch.
 - All five routes created and tested.
 - Responsive website header completed.
 - School logo added to the header.
@@ -213,10 +216,11 @@ The goal is to build a professional website while understanding the code, not si
 - Contact page opening section added with the supplied pale-blue background, moderate responsive heading and paragraph, and fixed WhatsApp button.
 - Contact details section added with working WhatsApp, telephone and email links, an embedded Google Map for the school address, and a directions link to Google Maps.
 - AOS fade animations added across content sections on all five pages, with staggered gallery images and the shared reduced-motion support; page hero sections remain static.
+- Route-specific HTML entry files added for all five pages, each with its own title, description and Open Graph/Twitter metadata. React Router continues to update metadata during client-side navigation.
 
 ### Currently Working On
 
-All five page section layouts are implemented. School photos are in use across the homepage, About, Staff and Gallery pages. Proceed with site-wide visual and responsive checks.
+All five page section layouts are implemented, and school photos are in use across the homepage, About, Staff and Gallery pages. Route-specific metadata is now present in the corresponding HTML entry files and updated during client-side navigation. Continue the remaining SEO setup, then finish site-wide visual and responsive checks.
 
 ### Not Yet Completed
 
@@ -224,9 +228,8 @@ All five page section layouts are implemented. School photos are in use across t
 - Confirmation of facility labels.
 - Manual check of the Contact WhatsApp, phone, email and Google Maps links on a device/browser.
 - Visual check of AOS scroll behavior at desktop, tablet and mobile sizes, including reduced-motion preference.
-- SEO implementation.
-- HTML pre-rendering.
-- Sitemap and robots.txt.
+- Full page-content pre-rendering (optional follow-up for having page text in the initial HTML).
+- Confirm the intended live domain before submitting the sitemap or deploying.
 - Final visual and responsive checks.
 - Website deployment.
 
@@ -288,7 +291,7 @@ Each section must be checked on desktop, tablet and mobile before moving forward
 
 ### Next Development Task
 
-Proceed with the final visual and responsive checks across all five pages.
+Continue SEO setup by adding structured data, sitemap.xml and robots.txt.
 
 ---
 
@@ -300,10 +303,10 @@ Proceed with the final visual and responsive checks across all five pages.
 4. Contact page sections are complete.
 5. Visually check AOS at desktop, tablet and mobile sizes, including reduced-motion preference.
 6. Check all contact links and map behavior in a browser or on a device.
-7. Implement Google SEO requirements.
-8. Implement HTML pre-rendering.
-9. Configure sitemap.xml and robots.txt.
-10. Test all pages and screen sizes.
+7. Add structured data, sitemap.xml and robots.txt.
+8. Decide whether full page-content pre-rendering is needed after the route metadata files are verified.
+9. Test all pages and screen sizes.
+10. Set up Google Search Console and Google Business Profile with the school owner.
 11. Deploy the website.
 12. Complete the project handover.
 
@@ -337,6 +340,6 @@ At the end of the project, provide:
 
 **Last Completed Section:** Added the seven Management & Teachers names and arranged the cards in hierarchy order.
 
-**Next Task:** Connect this workspace to the school website's Git repository and push the current changes; the repository URL is not configured in this folder.
+**Next Task:** Confirm the intended live domain, then complete remaining SEO and launch checks; decide whether full page-content pre-rendering is needed.
 
 **Main Priority:** Complete the five-page responsive website according to the supplied PDF designs, then finish SEO, testing and deployment.

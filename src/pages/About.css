@@ -546,7 +546,7 @@
   letter-spacing: 1px;
 }
 
-.about-levels-container > h2 {
+.about-levels-container > div:first-child > h2 {
   margin: 0 0 28px;
   color: var(--color-white);
   font-family: "Poppins", sans-serif;
@@ -684,7 +684,7 @@
     font-size: 14px;
   }
 
-  .about-levels-container > h2 {
+  .about-levels-container > div:first-child > h2 {
     margin-bottom: 18px;
     font-size: clamp(26px, 7vw, 34px);
   }
@@ -731,7 +731,7 @@
   letter-spacing: 1px;
 }
 
-.about-facilities-container > h2 {
+.about-facilities-container > div:first-child > h2 {
   margin: 0 0 16px;
   color: var(--color-blue);
   font-family: "Poppins", sans-serif;
@@ -806,7 +806,7 @@
     font-size: 14px;
   }
 
-  .about-facilities-container > h2 {
+  .about-facilities-container > div:first-child > h2 {
     margin-bottom: 12px;
     font-size: clamp(24px, 7vw, 30px);
     line-height: 1.25;

@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./FounderCarousel.css";
+
+const SLIDE_INTERVAL = 7000;
 
 const founders = [
   {
@@ -17,33 +19,62 @@ const founders = [
 ];
 
 function FounderCarousel({ variant }) {
+  const carouselRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+
+    if (!carousel) return undefined;
+
+    if (!("IntersectionObserver" in window)) {
+      const fallbackTimer = window.setTimeout(
+        () => setHasEnteredViewport(true),
+        0,
+      );
+
+      return () => window.clearTimeout(fallbackTimer);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredViewport(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(carousel);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (isHovered || prefersReducedMotion) return undefined;
+    if (!hasEnteredViewport || prefersReducedMotion) return undefined;
 
     const intervalId = window.setInterval(() => {
       setActiveSlide((currentSlide) => (currentSlide + 1) % founders.length);
-    }, 7500);
+    }, SLIDE_INTERVAL);
 
     return () => window.clearInterval(intervalId);
-  }, [isHovered]);
+  }, [hasEnteredViewport]);
 
   const currentFounder = founders[activeSlide];
 
   return (
     <div
+      ref={carouselRef}
       className={`founder-carousel founder-carousel--${variant}`}
       role="region"
       aria-roledescription="carousel"
       aria-label="Reabeam-G School founders"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="founder-carousel-frame">
         {founders.map((founder, index) => (
