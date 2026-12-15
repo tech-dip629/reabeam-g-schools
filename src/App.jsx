@@ -69,6 +69,10 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
+    // React Router changes pages without a full browser refresh, so reset
+    // the window position when the visitor moves to a different route.
+    window.scrollTo(0, 0);
+
     const routePath = location.pathname.replace(/\/+$/, "") || "/";
     const metadata = pageMetadata[routePath] ?? pageMetadata["/"];
     const canonicalUrl = `${siteUrl}${routePath === "/" ? "/" : routePath}`;
